@@ -1,0 +1,18 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Bryelle Collection — icon mark, transparent background
+       Use this version for laser engraving/cutting, stickers, or placing over photos. -->
+  <circle cx="100" cy="100" r="94" fill="none" stroke="#8F9142" stroke-width="2.5"/>
+  <circle cx="100" cy="100" r="86" fill="none" stroke="#8F9142" stroke-width="1" opacity="0.55"/>
+
+  <g fill="none" stroke="#3C5230" stroke-width="3" stroke-linejoin="round">
+    <path d="M100,104 C78,87 70,55 100,18 C130,55 122,87 100,104 Z"/>
+    <path d="M100,104 C78,87 70,55 100,18 C130,55 122,87 100,104 Z" transform="rotate(45 100 100)"/>
+    <path d="M100,104 C78,87 70,55 100,18 C130,55 122,87 100,104 Z" transform="rotate(90 100 100)"/>
+    <path d="M100,104 C78,87 70,55 100,18 C130,55 122,87 100,104 Z" transform="rotate(135 100 100)"/>
+    <path d="M100,104 C78,87 70,55 100,18 C130,55 122,87 100,104 Z" transform="rotate(180 100 100)"/>
+    <path d="M100,104 C78,87 70,55 100,18 C130,55 122,87 100,104 Z" transform="rotate(225 100 100)"/>
+    <path d="M100,104 C78,87 70,55 100,18 C130,55 122,87 100,104 Z" transform="rotate(270 100 100)"/>
+    <path d="M100,104 C78,87 70,55 100,18 C130,55 122,87 100,104 Z" transform="rotate(315 100 100)"/>
+  </g>
+  <circle cx="100" cy="100" r="7.5" fill="#8F9142"/>
+</svg>
