@@ -176,3 +176,107 @@ footer{ background:#141613; color:#8e8f86; letter-spacing:.04em; padding:40px 0;
   .about-media img{ height:380px; }
   .logo{ font-size:1.35rem; }
 }
+
+/* ---------- TÖBB ZÖLD ÉS ARANY (2. kör) ---------- */
+:root{
+  --gold:#b8914f; --gold-light:#d8bb84;
+  --forest:#1e3428; --forest-2:#27412f; --sage-tint:#e6ebe0;
+  --brass:#b08847;
+}
+h1, .section-head h2, .about h2, .coll-body h3, .cat-body h3, .p-body h3{ color:var(--forest); }
+.italic-accent, .logo span{ color:var(--gold); }
+
+/* zöld fejléc arany részletekkel */
+header{ background:rgba(30,52,40,.97); border-bottom:1px solid rgba(216,187,132,.35); }
+nav a, .logo{ color:#f3efe4; }
+nav a.logo span{ color:var(--gold-light); }
+nav a::after{ background:var(--gold-light); }
+.lang-switch button{ color:#c9cfbf; }
+.lang-switch button:hover{ color:#fff; }
+.lang-switch button.active{ color:var(--gold-light); box-shadow:inset 0 -1px 0 var(--gold-light); }
+.nav-toggle, .cart-btn{ color:#f3efe4; }
+.cart-count{ background:var(--gold); color:var(--forest); }
+.logo img{ filter:brightness(0) saturate(100%) invert(80%) sepia(30%) saturate(500%) hue-rotate(2deg) brightness(95%); }
+@media (max-width:1180px){
+  .navlinks.open{ background:var(--forest); border-bottom:1px solid rgba(216,187,132,.35); }
+}
+
+/* gombok */
+.btn-primary{ background:var(--forest); border:1px solid var(--forest); }
+.btn-primary:hover{ background:var(--gold); border-color:var(--gold); color:var(--forest); }
+.btn-ghost{ border-color:var(--gold); color:var(--forest); }
+.btn-ghost:hover{ background:var(--gold); border-color:var(--gold); color:var(--forest); }
+.btn-add{ border-color:var(--gold); color:var(--forest); }
+.btn-add:hover:not(:disabled){ background:var(--forest); border-color:var(--forest); color:var(--gold-light); }
+.drawer-foot .btn-add{ background:var(--forest); border-color:var(--forest); color:var(--gold-light); }
+
+/* arany vonalak, keretek */
+.section-head .eyebrow::before, .hero-tag::before{ width:48px; background:var(--gold); }
+.hero-media::before{ border-color:var(--gold); }
+.etch-divider path{ stroke:var(--gold); stroke-width:1.1; }
+.cat-badge{ border:1px solid var(--gold); color:var(--forest); }
+.cat-badge.on{ background:var(--forest); color:var(--gold-light); border-color:var(--forest); }
+.cat-media svg{ stroke:var(--gold); }
+.cat-media.tone-kraft, .cat-media.tone-pond, .cat-media.tone-blush{ background:var(--sage-tint); }
+.p-price{ color:var(--forest); }
+.test-banner{ border-left-color:var(--gold); }
+.about-quote{ border-left:2px solid var(--gold); color:var(--forest); }
+.gallery-filters button.active, .shop-filters button.active{ box-shadow:inset 0 -1px 0 var(--gold); color:var(--forest); }
+
+/* zöld szekció: fülbevaló-sorozatok */
+.collections{ background:var(--forest); color:#e9e6da; }
+.collections .section-head h2, .collections .coll-body h3{ color:#f3efe4; }
+.collections .section-head p, .collections .coll-body p{ color:#bfc6b6; }
+.collections .eyebrow, .collections .coll-num{ color:var(--gold-light); }
+.collections .section-head .eyebrow::before{ background:var(--gold-light); }
+.collections .coll-media{ outline:1px solid rgba(216,187,132,.4); outline-offset:10px; }
+
+/* vásárok: halvány zsálya */
+.markets{ background:var(--sage-tint); }
+.market-empty{ border-color:rgba(184,145,79,.5); }
+
+/* folyamat: zöld + arany */
+.process{ background:var(--forest-2); }
+.process .eyebrow, .step-index{ color:var(--gold-light); }
+.steps, .step{ border-color:rgba(216,187,132,.25); }
+
+/* kapcsolat és lábléc zölden */
+.contact{ background:var(--forest); }
+.contact .eyebrow{ color:var(--gold-light); }
+.ccard{ border-top-color:rgba(216,187,132,.3); }
+.ccard a{ color:#f3efe4; }
+.ccard a:hover{ color:var(--gold-light); }
+footer{ background:#15251c; color:#9aa594; border-top:1px solid rgba(216,187,132,.25); }
+.footer-links a{ color:var(--gold-light); }
+.cookie-banner{ background:var(--forest); border-top:1px solid rgba(216,187,132,.35); }
+.cookie-accept{ background:var(--gold); border-color:var(--gold); }
+
+/* ---------- KEVESEBB BETŰSTÍLUS (3. kör) ----------
+   Csak két betű: Cormorant Garamond a címekhez és árakhoz, Jost minden máshoz.
+   Nincs dőlt, nincs csupa nagybetű, nincs ritkított betűköz. */
+*, *::before, *::after{ font-style:normal !important; }
+.eyebrow, .coll-num, .step-index, .p-stock, .market-date, .lightbox-counter, .cat-badge,
+nav a, .lang-switch, .btn, .btn-add, .cookie-actions button, .gallery-filters button, .shop-filters button{
+  text-transform:none !important; letter-spacing:.02em !important; font-family:var(--sans) !important;
+}
+.eyebrow, .coll-num, .step-index, .p-stock, .market-date{ font-size:.85rem; font-weight:500; }
+nav a{ font-size:.92rem; font-weight:400; }
+nav a.logo{ font-family:var(--serif) !important; font-size:1.7rem; letter-spacing:0 !important; }
+.btn, .btn-add, .cookie-actions button{ font-size:.92rem; font-weight:500; }
+.cat-badge{ font-size:.75rem; }
+.gallery-filters button, .shop-filters button{ font-size:.9rem; font-weight:400; }
+.frame-tag p, .lightbox-caption, .market-empty, .about-quote, .ccard a, .ccard span.value, .c-empty, .co-done{ font-family:var(--sans); }
+.frame-tag p{ font-size:1rem; }
+.market-empty{ font-size:1rem; }
+.about-quote{ font-family:var(--serif); font-size:1.5rem; }
+.ccard a, .ccard span.value{ font-family:var(--serif); }
+.italic-accent{ font-weight:500; }
+.logo span{ font-weight:500; }
+.process .section-head h2, .process .step h3{ color:#f3efe4; }
+.process .section-head p{ color:#c3cbb9; }
+@media (max-width:880px){
+  nav a.logo{ font-size:1.3rem; }
+  .logo img{ width:28px; height:28px; }
+  .lang-switch{ max-width:120px; }
+  .lang-switch button{ padding:3px 4px; font-size:.7rem; }
+}
