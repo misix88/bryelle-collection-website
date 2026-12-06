@@ -7,8 +7,8 @@
 <meta name="description" content="Bryelle Collection: kézzel festett, lézergravírozott fa fülbevalók, gravírozott ajándékok, 3D nyomtatott dísztárgyak és varrott, horgolt darabok Sződligetről.">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.ico">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="fonts/fonts-elegant.css">
+
 <style>
   :root{
     --bark:#1e2a1a;
@@ -33,7 +33,7 @@
       radial-gradient(900px 500px at -10% 40%, rgba(143,145,66,0.10), transparent 55%),
       var(--parchment);
     color:var(--bark);
-    font-family:'Work Sans', sans-serif;
+    font-family:var(--sans);
     font-weight:400;
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
@@ -42,14 +42,14 @@
   a{color:inherit;}
 
   .eyebrow{
-    font-family:'Space Mono', monospace;
+    font-family:var(--sans);
     font-size:0.72rem;
     letter-spacing:0.14em;
     text-transform:uppercase;
     color:var(--brass);
   }
   h1,h2,h3{
-    font-family:'Fraunces', serif;
+    font-family:var(--serif);
     font-weight:500;
     margin:0;
     letter-spacing:-0.01em;
@@ -82,7 +82,7 @@
   .cookie-actions{ display:flex; gap:12px; flex-shrink:0; }
   .cookie-actions button{
     padding:10px 20px; font-size:0.85rem; font-weight:500;
-    border-radius:2px; cursor:pointer; font-family:'Work Sans', sans-serif;
+    border-radius:2px; cursor:pointer; font-family:var(--sans);
   }
   .cookie-accept{ background:var(--parchment); color:var(--bark); border:1px solid var(--parchment); }
   .cookie-reject{ background:transparent; color:var(--parchment); border:1px solid rgba(244,236,218,.4); }
@@ -102,7 +102,7 @@
     height:76px;
   }
   .logo{
-    font-family:'Fraunces', serif;
+    font-family:var(--serif);
     font-size:1.35rem;
     font-weight:600;
     text-decoration:none;
@@ -131,7 +131,7 @@
 
   .lang-switch{
     display:flex; align-items:center; gap:2px;
-    font-family:'Space Mono', monospace; font-size:0.72rem;
+    font-family:var(--sans); font-size:0.72rem;
   }
   .lang-switch button{
     background:none; border:none; cursor:pointer;
@@ -193,7 +193,7 @@
     box-shadow:0 12px 30px rgba(36,28,20,.14);
   }
   .frame-tag .eyebrow{ margin-bottom:4px; }
-  .frame-tag p{ margin:0; font-family:'Fraunces', serif; font-style:italic; font-size:1rem; }
+  .frame-tag p{ margin:0; font-family:var(--serif); font-style:italic; font-size:1rem; }
 
   /* signature engraved-line divider */
   .etch-divider{ width:100%; padding:34px 0 8px; }
@@ -231,7 +231,7 @@
   }
   .coll-card:hover .coll-media img{ transform:scale(1.06); }
   .coll-body{ padding:22px 22px 26px; }
-  .coll-num{ font-family:'Space Mono', monospace; font-size:0.72rem; color:var(--brass); }
+  .coll-num{ font-family:var(--sans); font-size:0.72rem; color:var(--brass); }
   .coll-body h3{ font-size:1.3rem; margin:8px 0 8px; }
   .coll-body p{ margin:0; font-size:0.92rem; color:var(--bark-soft); }
 
@@ -240,7 +240,7 @@
     display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px;
   }
   .gallery-filters button{
-    font-family:'Space Mono', monospace; font-size:0.72rem; letter-spacing:0.06em;
+    font-family:var(--sans); font-size:0.72rem; letter-spacing:0.06em;
     text-transform:uppercase; padding:9px 18px; border-radius:999px;
     border:1px solid var(--line); background:transparent; color:var(--bark-soft);
     cursor:pointer; transition:background .2s ease, color .2s ease, border-color .2s ease;
@@ -287,11 +287,11 @@
   }
   .lightbox-caption{
     margin-top:16px; color:var(--parchment); opacity:.85;
-    font-family:'Fraunces', serif; font-style:italic; font-size:1rem;
+    font-family:var(--serif); font-style:italic; font-size:1rem;
     text-align:center; max-width:70vw;
   }
   .lightbox-counter{
-    margin-top:6px; color:var(--kraft); font-family:'Space Mono', monospace;
+    margin-top:6px; color:var(--kraft); font-family:var(--sans);
     font-size:0.72rem; letter-spacing:0.08em;
   }
   .lightbox-close, .lightbox-nav{
@@ -325,7 +325,7 @@
   }
   .step:last-child{ border-right:none; }
   .step-index{
-    font-family:'Space Mono', monospace; font-size:0.78rem;
+    font-family:var(--sans); font-size:0.78rem;
     color:var(--kraft); display:block; margin-bottom:16px;
   }
   .step h3{ font-size:1.1rem; color:var(--parchment); margin-bottom:10px; font-weight:500; }
@@ -339,7 +339,7 @@
   .about h2{ font-size:clamp(1.7rem,2.6vw,2.2rem); margin-bottom:20px; }
   .about p{ color:var(--bark-soft); margin:0 0 16px; max-width:52ch; }
   .about-quote{
-    font-family:'Fraunces', serif; font-style:italic; font-size:1.15rem;
+    font-family:var(--serif); font-style:italic; font-size:1.15rem;
     color:var(--sage-deep); border-left:2px solid var(--sage); padding-left:18px;
     margin:26px 0;
   }
@@ -360,10 +360,10 @@
   }
   .ccard .eyebrow{ display:block; margin-bottom:8px; }
   .ccard a, .ccard span.value{
-    font-family:'Fraunces', serif; font-size:1.15rem; font-style:italic;
+    font-family:var(--serif); font-size:1.15rem; font-style:italic;
     text-decoration:none; color:var(--parchment);
   }
-  .ccard .note{ display:block; margin-top:6px; font-size:0.8rem; color:#c3cdb5; font-family:'Work Sans',sans-serif; font-style:normal; }
+  .ccard .note{ display:block; margin-top:6px; font-size:0.8rem; color:#c3cdb5; font-family:var(--sans); font-style:normal; }
 
   /* ---------- FOOTER ---------- */
   footer{
@@ -399,7 +399,7 @@
   .cat-media.tone-kraft{ background:linear-gradient(135deg,#efe3cc,#e2cfa9); }
   .cat-media.tone-pond{ background:linear-gradient(135deg,#e3eef0,#c9dde2); }
   .cat-media.tone-blush{ background:linear-gradient(135deg,#f3e1dc,#e6c5bd); }
-  .cat-badge{ position:absolute; top:12px; left:12px; font-family:'Space Mono',monospace; font-size:0.66rem; letter-spacing:.1em; text-transform:uppercase; padding:5px 10px; border-radius:999px; background:var(--parchment); border:1px solid var(--line); color:var(--bark-soft); }
+  .cat-badge{ position:absolute; top:12px; left:12px; font-family:var(--sans); font-size:0.66rem; letter-spacing:.1em; text-transform:uppercase; padding:5px 10px; border-radius:999px; background:var(--parchment); border:1px solid var(--line); color:var(--bark-soft); }
   .cat-badge.on{ background:var(--sage-deep); color:var(--parchment); border-color:var(--sage-deep); }
   .cat-body{ padding:18px 18px 22px; }
   .cat-body h3{ font-size:1.12rem; margin-bottom:6px; }
@@ -409,10 +409,10 @@
   .markets{ background:var(--parchment-soft); }
   .market-list{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
   .market-list li{ display:grid; grid-template-columns:150px 1fr auto; gap:24px; align-items:baseline; padding:18px 0; border-bottom:1px solid var(--line); }
-  .market-date{ font-family:'Space Mono',monospace; font-size:0.8rem; color:var(--brass); }
-  .market-name{ font-family:'Fraunces',serif; font-size:1.15rem; }
+  .market-date{ font-family:var(--sans); font-size:0.8rem; color:var(--brass); }
+  .market-name{ font-family:var(--serif); font-size:1.15rem; }
   .market-place{ font-size:0.88rem; color:var(--bark-soft); }
-  .market-empty{ border:1px dashed var(--line); padding:26px; font-family:'Fraunces',serif; font-style:italic; color:var(--bark-soft); }
+  .market-empty{ border:1px dashed var(--line); padding:26px; font-family:var(--serif); font-style:italic; color:var(--bark-soft); }
   .market-empty a{ color:var(--sage-deep); }
 
   /* ---------- FOOTER LINKS ---------- */
@@ -438,6 +438,8 @@
   }
   @media (max-width: 560px){ .cat-grid{ grid-template-columns:1fr; } }
 </style>
+<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <noscript><style>.reveal, .etch-divider{ opacity:1 !important; transform:none !important; } .etch-divider path{ stroke-dashoffset:0 !important; }</style></noscript>
 <body>

@@ -2,7 +2,7 @@
 .shop{ background:var(--parchment); }
 .test-banner{ background:#fff4d1; border:1px solid #e6c766; padding:10px 14px; font-size:.88rem; margin-bottom:24px; }
 .shop-filters{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px; }
-.shop-filters button{ font-family:'Space Mono',monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; padding:9px 18px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--bark-soft); cursor:pointer; }
+.shop-filters button{ font-family:var(--sans); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; padding:9px 18px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--bark-soft); cursor:pointer; }
 .shop-filters button.active{ background:var(--bark); color:var(--parchment); border-color:var(--bark); }
 .shop-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:22px; }
 .p-card{ background:var(--parchment); border:1px solid var(--line); display:flex; flex-direction:column; }
@@ -12,9 +12,9 @@
 .p-body h3{ font-size:1.08rem; }
 .p-body p{ margin:0; font-size:.88rem; color:var(--bark-soft); flex:1; }
 .p-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; }
-.p-price{ font-family:'Fraunces',serif; font-size:1.15rem; white-space:nowrap; }
-.p-stock{ font-size:.75rem; color:var(--brass); font-family:'Space Mono',monospace; }
-.btn-add{ background:var(--bark); color:var(--parchment); border:none; padding:10px 16px; font:500 .85rem 'Work Sans',sans-serif; cursor:pointer; border-radius:2px; min-height:40px; }
+.p-price{ font-family:var(--serif); font-size:1.15rem; white-space:nowrap; }
+.p-stock{ font-size:.75rem; color:var(--brass); font-family:var(--sans); }
+.btn-add{ background:var(--bark); color:var(--parchment); border:none; padding:10px 16px; font:500 .85rem var(--sans); cursor:pointer; border-radius:2px; min-height:40px; }
 .btn-add:disabled{ opacity:.45; cursor:not-allowed; }
 .cart-btn{ position:relative; background:none; border:1px solid var(--line); border-radius:2px; width:40px; height:40px; cursor:pointer; color:var(--bark); display:inline-flex; align-items:center; justify-content:center; margin-left:10px; }
 .cart-btn svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; }
@@ -33,16 +33,16 @@
 .c-name{ font-size:.92rem; }
 .c-qty{ display:flex; align-items:center; gap:6px; margin-top:4px; }
 .c-qty button{ width:28px; height:28px; border:1px solid var(--line); background:none; cursor:pointer; color:var(--bark); }
-.c-price{ font-family:'Fraunces',serif; white-space:nowrap; }
-.c-empty{ padding:30px 0; color:var(--bark-soft); font-style:italic; font-family:'Fraunces',serif; }
+.c-price{ font-family:var(--serif); white-space:nowrap; }
+.c-empty{ padding:30px 0; color:var(--bark-soft); font-style:italic; font-family:var(--serif); }
 .drawer-foot{ border-top:1px solid var(--line); padding:16px 22px 22px; }
 .sum-row{ display:flex; justify-content:space-between; margin:4px 0; font-size:.92rem; }
-.sum-row.total{ font-family:'Fraunces',serif; font-size:1.2rem; margin-top:8px; }
+.sum-row.total{ font-family:var(--serif); font-size:1.2rem; margin-top:8px; }
 .drawer-foot .btn-add{ width:100%; margin-top:14px; }
 .co-form label{ display:block; font-size:.82rem; color:var(--bark-soft); margin:12px 0 4px; }
-.co-form input, .co-form select, .co-form textarea{ width:100%; font:16px 'Work Sans',sans-serif; padding:10px 12px; border:1px solid var(--line); background:#fff; color:var(--bark); border-radius:2px; }
+.co-form input, .co-form select, .co-form textarea{ width:100%; font:16px var(--sans); padding:10px 12px; border:1px solid var(--line); background:#fff; color:var(--bark); border-radius:2px; }
 .co-form .chk{ display:flex; gap:8px; align-items:flex-start; font-size:.82rem; margin-top:14px; }
 .co-form .chk input{ width:auto; margin-top:3px; }
-.co-back{ background:none; border:none; color:var(--sage-deep); cursor:pointer; padding:8px 0; font:500 .88rem 'Work Sans',sans-serif; }
+.co-back{ background:none; border:none; color:var(--sage-deep); cursor:pointer; padding:8px 0; font:500 .88rem var(--sans); }
 .co-done{ background:var(--parchment-soft); border:1px dashed var(--line); padding:16px; font-size:.9rem; }
 .co-done pre{ white-space:pre-wrap; font-size:.8rem; margin:10px 0 0; }
