@@ -3,13 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bryelle Collection — kézzel festett, lézergravírozott fülbevalók</title>
-<meta name="description" content="Bryelle Collection: rétegelt fából készült, lézergravírozott és kézzel festett fülbevalók Sződligetről.">
+<title>Bryelle Collection — kézzel festett fülbevalók és kézműves dísztárgyak</title>
+<meta name="description" content="Bryelle Collection: kézzel festett, lézergravírozott fa fülbevalók, gravírozott ajándékok, 3D nyomtatott dísztárgyak és varrott, horgolt darabok Sződligetről.">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{
     --bark:#1e2a1a;
@@ -79,6 +77,7 @@
   }
   .cookie-banner.visible{ transform:translateY(0); }
   .cookie-text{ font-size:0.88rem; color:#dcd6c4; max-width:640px; margin:0; }
+  .cookie-text a{ color:var(--kraft); }
   .cookie-actions{ display:flex; gap:12px; flex-shrink:0; }
   .cookie-actions button{
     padding:10px 20px; font-size:0.85rem; font-weight:500;
@@ -389,6 +388,49 @@
     .navlinks{ display:none; }
     .nav-right{ gap:0; }
   }
+
+  /* ---------- PRODUCT FAMILIES ---------- */
+  .cat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+  .cat-card{ background:var(--parchment); border:1px solid var(--line); display:flex; flex-direction:column; transition:transform .35s ease, box-shadow .35s ease; text-decoration:none; }
+  .cat-card:hover{ transform:translateY(-5px); box-shadow:0 16px 30px rgba(36,28,20,.12); }
+  .cat-media{ position:relative; height:210px; overflow:hidden; background:var(--parchment-soft); display:flex; align-items:center; justify-content:center; }
+  .cat-media img{ width:100%; height:100%; object-fit:cover; }
+  .cat-media svg{ width:96px; height:96px; stroke:var(--sage-deep); fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; opacity:.85; }
+  .cat-media.tone-kraft{ background:linear-gradient(135deg,#efe3cc,#e2cfa9); }
+  .cat-media.tone-pond{ background:linear-gradient(135deg,#e3eef0,#c9dde2); }
+  .cat-media.tone-blush{ background:linear-gradient(135deg,#f3e1dc,#e6c5bd); }
+  .cat-badge{ position:absolute; top:12px; left:12px; font-family:'Space Mono',monospace; font-size:0.66rem; letter-spacing:.1em; text-transform:uppercase; padding:5px 10px; border-radius:999px; background:var(--parchment); border:1px solid var(--line); color:var(--bark-soft); }
+  .cat-badge.on{ background:var(--sage-deep); color:var(--parchment); border-color:var(--sage-deep); }
+  .cat-body{ padding:18px 18px 22px; }
+  .cat-body h3{ font-size:1.12rem; margin-bottom:6px; }
+  .cat-body p{ margin:0; font-size:0.88rem; color:var(--bark-soft); }
+
+  /* ---------- MARKETS ---------- */
+  .markets{ background:var(--parchment-soft); }
+  .market-list{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  .market-list li{ display:grid; grid-template-columns:150px 1fr auto; gap:24px; align-items:baseline; padding:18px 0; border-bottom:1px solid var(--line); }
+  .market-date{ font-family:'Space Mono',monospace; font-size:0.8rem; color:var(--brass); }
+  .market-name{ font-family:'Fraunces',serif; font-size:1.15rem; }
+  .market-place{ font-size:0.88rem; color:var(--bark-soft); }
+  .market-empty{ border:1px dashed var(--line); padding:26px; font-family:'Fraunces',serif; font-style:italic; color:var(--bark-soft); }
+  .market-empty a{ color:var(--sage-deep); }
+
+  /* ---------- FOOTER LINKS ---------- */
+  .footer-links{ display:flex; gap:18px; }
+  .footer-links a{ color:#cfc4ac; text-decoration:none; }
+  .footer-links a:hover{ color:var(--parchment); }
+
+  /* ---------- MOBILE NAV ---------- */
+  .nav-toggle{ background:none; border:1px solid var(--line); border-radius:2px; width:40px; height:40px; cursor:pointer; color:var(--bark); font-size:1.1rem; margin-left:10px; }
+  @media (max-width: 1080px){ .cat-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width: 880px){
+    .nav-toggle{ display:inline-flex; align-items:center; justify-content:center; }
+    .navlinks.open{ display:flex; flex-direction:column; gap:0; position:absolute; top:76px; left:0; right:0; background:var(--parchment); border-bottom:1px solid var(--line); padding:8px 32px 16px; box-shadow:0 14px 24px rgba(36,28,20,.1); }
+    .navlinks.open li a{ display:block; padding:12px 0; }
+    .lang-switch{ flex-wrap:wrap; justify-content:flex-end; max-width:170px; }
+    .market-list li{ grid-template-columns:1fr; gap:4px; }
+  }
+  @media (max-width: 560px){ .cat-grid{ grid-template-columns:1fr; } }
 </style>
 </head>
 <noscript><style>.reveal, .etch-divider{ opacity:1 !important; transform:none !important; } .etch-divider path{ stroke-dashoffset:0 !important; }</style></noscript>
@@ -402,8 +444,10 @@
     </a>
     <div class="nav-right">
       <ul class="navlinks">
+        <li><a href="#termekek" data-i18n="nav_termekek">Termékek</a></li>
         <li><a href="#kollekciok" data-i18n="nav_kollekciok">Kollekciók</a></li>
         <li><a href="#keszites" data-i18n="nav_keszites">Készítés</a></li>
+        <li><a href="#vasarok" data-i18n="nav_vasarok">Vásárok</a></li>
         <li><a href="#rolunk" data-i18n="nav_rolunk">Rólunk</a></li>
         <li><a href="#kapcsolat" data-i18n="nav_kapcsolat">Kapcsolat</a></li>
       </ul>
@@ -415,6 +459,7 @@
         <button type="button" data-lang="sk">SK</button>
         <button type="button" data-lang="cs">CS</button>
       </div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menü" aria-expanded="false">☰</button>
     </div>
   </nav>
 </header>
@@ -427,7 +472,7 @@
       <div class="hero-copy">
         <span class="hero-tag eyebrow" data-i18n="hero_tag">Kézzel festett · Lézerrel gravírozott</span>
         <h1 data-i18n="hero_h1">Amit a lézer belevés a fába,<br>azt a kéz élettel <span class="italic-accent">tölti meg</span>.</h1>
-        <p class="lede" data-i18n="hero_lede">A Bryelle Collection egyedi, rétegelt fából készült fülbevalókat álmodik meg és készít Sződligeten. Minden darab gravírozott kontúrral indul, majd apró ecsettel kap színt és mélységet — így lesz belőle nem csak dísz, hanem apró, viselhető festmény.</p>
+        <p class="lede" data-i18n="hero_lede">A Bryelle Collection Sződligeten tervez és készít egyedi, kézzel festett fa fülbevalókat — és mellettük gravírozott ajándékokat, 3D nyomtatott dísztárgyakat, varrott és horgolt darabokat. Minden darab precíz technikával indul, és kézi munkával lesz egyedi.</p>
         <div class="hero-cta">
           <a href="#kollekciok" class="btn btn-primary" data-i18n="btn_view_collections">Kollekciók megtekintése</a>
           <a href="#kapcsolat" class="btn btn-ghost" data-i18n="btn_contact">Kapcsolatfelvétel</a>
@@ -449,11 +494,53 @@
     </svg>
   </div>
 
+  <!-- PRODUCT FAMILIES -->
+  <!-- Ha lesz fotó egy kategóriához: cseréld a <svg>-t egy <img src="images/..." alt="...">-re, a badge-et pedig "badge_available"-re. -->
+  <section id="termekek">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="cat_eyebrow">Termékcsaládok</span>
+        <h2 data-i18n="cat_h2">Egy műhely, négy mesterség</h2>
+        <p data-i18n="cat_p">A fülbevalók mellett ugyanazzal a gondossággal készülnek gravírozott ajándékok, 3D nyomtatott dísztárgyak és varrott, horgolt darabok is.</p>
+      </div>
+      <div class="cat-grid">
+        <a class="cat-card reveal" href="#kollekciok">
+          <div class="cat-media"><img src="images/lily-05-yellow.jpg" alt="Kézzel festett tavirózsa fülbevaló sárga alapon"><span class="cat-badge on" data-i18n="badge_available">Elérhető</span></div>
+          <div class="cat-body">
+            <h3 data-i18n="cat1_h3">Fülbevalók</h3>
+            <p data-i18n="cat1_p">Kézzel festett, lézergravírozott fa fülbevalók — a Bryelle szíve.</p>
+          </div>
+        </a>
+        <a class="cat-card reveal" href="#kapcsolat">
+          <div class="cat-media tone-kraft"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="10" width="30" height="44" rx="6"/><circle cx="29" cy="16" r="2"/><path d="M21 30c4-6 12-6 16 0M21 38h16M24 44h10"/><path d="M48 14l6-6M46 22l8-2M44 8l2-4" /></svg><span class="cat-badge" data-i18n="badge_soon">Hamarosan</span></div>
+          <div class="cat-body">
+            <h3 data-i18n="cat2_h3">Gravírozott ajándékok</h3>
+            <p data-i18n="cat2_p">Feliratos és mintás fatárgyak: fakanál, vágódeszka, tábla, telefontartó — akár egyedi névvel vagy dátummal.</p>
+          </div>
+        </a>
+        <a class="cat-card reveal" href="#kapcsolat">
+          <div class="cat-media tone-pond"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 12h16l-2 8c6 4 9 11 7 19-2 9-8 15-13 15s-11-6-13-15c-2-8 1-15 7-19z"/><path d="M19 30h26M18 38h28M20 46h24"/></svg><span class="cat-badge" data-i18n="badge_soon">Hamarosan</span></div>
+          <div class="cat-body">
+            <h3 data-i18n="cat3_h3">3D nyomtatott dísztárgyak</h3>
+            <p data-i18n="cat3_p">Vázák, kaspók, figurák és lakásdekor, saját tervezésű formákkal és kézi utómunkával.</p>
+          </div>
+        </a>
+        <a class="cat-card reveal" href="#kapcsolat">
+          <div class="cat-media tone-blush"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="34" r="17"/><path d="M15 28c10 2 20 10 26 20M18 44c6-12 16-20 28-20M22 19c4 8 12 14 24 16"/><path d="M47 34c4 2 8 1 10-3"/><path d="M50 8l-8 22"/></svg><span class="cat-badge" data-i18n="badge_soon">Hamarosan</span></div>
+          <div class="cat-body">
+            <h3 data-i18n="cat4_h3">Varrott és horgolt</h3>
+            <p data-i18n="cat4_p">Táskák, kiegészítők és horgolt dísztárgyak — textil, fonal és sok-sok öltés.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- COLLECTIONS -->
   <section class="collections" id="kollekciok">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow" data-i18n="coll_section_eyebrow">A jelenlegi kínálat</span>
+        <span class="eyebrow" data-i18n="coll_section_eyebrow">Fülbevaló-sorozatok</span>
         <h2 data-i18n="coll_section_h2">Három motívum, egy technika</h2>
         <p data-i18n="coll_section_p">Mindhárom sorozat ugyanazzal a módszerrel készül: precíz lézergravírozás, majd réteges kézi festés. A minta és a hangulat az, ami megkülönbözteti őket.</p>
       </div>
@@ -552,6 +639,20 @@
     </div>
   </section>
 
+  <!-- MARKETS -->
+  <!-- A vásárokat a lenti <script> "markets" listájában kell felvenni; a lejárt dátumok maguktól eltűnnek. -->
+  <section class="markets" id="vasarok">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="markets_eyebrow">Vásárnaptár</span>
+        <h2 data-i18n="markets_h2">Itt találkozhatsz velünk személyesen</h2>
+        <p data-i18n="markets_p">Kézműves vásárokon élőben is megnézheted, kézbe veheted a darabokat.</p>
+      </div>
+      <ul class="market-list reveal" id="marketList" hidden></ul>
+      <div class="market-empty reveal" id="marketEmpty"><span data-i18n="markets_empty">A következő vásár-időpontokat hamarosan itt és az Instagramon is közzétesszük.</span> <a href="https://www.instagram.com/bryellecollection/" target="_blank" rel="noopener">@bryellecollection</a></div>
+    </div>
+  </section>
+
   <!-- ABOUT -->
   <section class="about" id="rolunk">
     <div class="wrap">
@@ -607,17 +708,17 @@
 </div>
 
 <div class="cookie-banner" id="cookieBanner">
-  <p class="cookie-text" data-i18n="cookie_text">Weboldalunk sütiket használ a működéshez és a felhasználói élmény javításához. A böngészésed folytatásával elfogadod ezek használatát.</p>
+  <p class="cookie-text"><span data-i18n="cookie_text">Az oldal nem használ követő vagy hirdetési sütiket. Csak a nyelvválasztást és ezt a jelzést tároljuk a böngésződben.</span> <a href="adatkezeles.html" data-i18n="footer_privacy">Adatkezelés</a></p>
   <div class="cookie-actions">
-    <button type="button" class="cookie-reject" id="cookieReject" data-i18n="cookie_reject">Elutasítom</button>
-    <button type="button" class="cookie-accept" id="cookieAccept" data-i18n="cookie_accept">Elfogadom</button>
+    <button type="button" class="cookie-accept" id="cookieAccept" data-i18n="cookie_accept">Rendben</button>
   </div>
 </div>
 
 <footer>
   <div class="wrap">
-    <span data-i18n="footer_left">© 2026 Bryelle Collection · Kézműves fülbevalók Sződligetről</span>
-    <span data-i18n="footer_right">Lézergravírozás · Kézi festés · Egyedi darabok</span>
+    <span data-i18n="footer_left">© 2026 Bryelle Collection · Kézműves fülbevalók és dísztárgyak Sződligetről</span>
+    <span class="footer-links"><a href="impresszum.html" data-i18n="footer_impresszum">Impresszum</a><a href="adatkezeles.html" data-i18n="footer_privacy">Adatkezelés</a></span>
+    <span data-i18n="footer_right">Lézergravírozás · Kézi festés · 3D nyomtatás · Egyedi darabok</span>
   </div>
 </footer>
 
@@ -627,10 +728,10 @@
       nav_kollekciok:"Kollekciók", nav_keszites:"Készítés", nav_rolunk:"Rólunk", nav_kapcsolat:"Kapcsolat",
       hero_tag:"Kézzel festett · Lézerrel gravírozott",
       hero_h1:'Amit a lézer belevés a fába,<br>azt a kéz élettel <span class="italic-accent">tölti meg</span>.',
-      hero_lede:"A Bryelle Collection egyedi, rétegelt fából készült fülbevalókat álmodik meg és készít Sződligeten. Minden darab gravírozott kontúrral indul, majd apró ecsettel kap színt és mélységet — így lesz belőle nem csak dísz, hanem apró, viselhető festmény.",
+      hero_lede:"A Bryelle Collection Sződligeten tervez és készít egyedi, kézzel festett fa fülbevalókat — és mellettük gravírozott ajándékokat, 3D nyomtatott dísztárgyakat, varrott és horgolt darabokat. Minden darab precíz technikával indul, és kézi munkával lesz egyedi.",
       btn_view_collections:"Kollekciók megtekintése", btn_contact:"Kapcsolatfelvétel",
       frame_tag_eyebrow:"Tavirózsa sorozat", frame_tag_p:"Minden szirom külön ecsetvonás",
-      coll_section_eyebrow:"A jelenlegi kínálat", coll_section_h2:"Három motívum, egy technika",
+      coll_section_eyebrow:"Fülbevaló-sorozatok", coll_section_h2:"Három motívum, egy technika",
       coll_section_p:"Mindhárom sorozat ugyanazzal a módszerrel készül: precíz lézergravírozás, majd réteges kézi festés. A minta és a hangulat az, ami megkülönbözteti őket.",
       coll1_num:"Sorozat 01", coll1_h3:"Tavirózsa", coll1_p:"A tópart csendje kicsi, mandula formájú lapocskákba zárva — rózsaszín szirmok, úszó levelek, változó háttérszínek.",
       coll2_num:"Sorozat 02", coll2_h3:"Zsiráf", coll2_p:"Szelíd tekintetű zsiráffej, art deco ihletésű mértani mintával a háttérben — türkiz és pasztellrózsaszín kontraszt.",
@@ -648,16 +749,17 @@
       about_quote:"„Nem sorozatgyártásra, hanem darabokra gondolunk — mindegyik megérdemli a saját ecsetvonásait.”",
       contact_eyebrow:"Rendelés & együttműködés", contact_h2:"Kérdezz, rendelj, vagy hozz létre velünk egyedi darabot",
       contact_p:"Akár egyedi motívumot szeretnél, akár nagyobb mennyiséget vásárolnál piacra vagy viszonteladásra — írj, és válaszolunk.",
-      ccard_etsy_eyebrow:"Vásárlás", ccard_etsy_note:"A teljes kollekció megvásárolható az Etsy boltunkban.", ccard_insta_eyebrow:"Kövess minket", ccard_insta_note:"Friss darabok, folyamatvideók, kulisszatitkok.",       cookie_text:"Weboldalunk sütiket használ a működéshez és a felhasználói élmény javításához. A böngészésed folytatásával elfogadod ezek használatát.", cookie_accept:"Elfogadom", cookie_reject:"Elutasítom", footer_left:"© 2026 Bryelle Collection · Kézműves fülbevalók Sződligetről", footer_right:"Lézergravírozás · Kézi festés · Egyedi darabok"
+      ccard_etsy_eyebrow:"Vásárlás", ccard_etsy_note:"A teljes kollekció megvásárolható az Etsy boltunkban.", ccard_insta_eyebrow:"Kövess minket", ccard_insta_note:"Friss darabok, folyamatvideók, kulisszatitkok.",       cookie_text:"Az oldal nem használ követő vagy hirdetési sütiket. Csak a nyelvválasztást és ezt a jelzést tároljuk a böngésződben.", cookie_accept:"Rendben", cookie_reject:"Elutasítom", footer_left:"© 2026 Bryelle Collection · Kézműves fülbevalók és dísztárgyak Sződligetről", footer_right:"Lézergravírozás · Kézi festés · 3D nyomtatás · Egyedi darabok",
+      nav_termekek:"Termékek", nav_vasarok:"Vásárok", cat_eyebrow:"Termékcsaládok", cat_h2:"Egy műhely, négy mesterség", cat_p:"A fülbevalók mellett ugyanazzal a gondossággal készülnek gravírozott ajándékok, 3D nyomtatott dísztárgyak és varrott, horgolt darabok is.", cat1_h3:"Fülbevalók", cat1_p:"Kézzel festett, lézergravírozott fa fülbevalók — a Bryelle szíve.", cat2_h3:"Gravírozott ajándékok", cat2_p:"Feliratos és mintás fatárgyak: fakanál, vágódeszka, tábla, telefontartó — akár egyedi névvel vagy dátummal.", cat3_h3:"3D nyomtatott dísztárgyak", cat3_p:"Vázák, kaspók, figurák és lakásdekor, saját tervezésű formákkal és kézi utómunkával.", cat4_h3:"Varrott és horgolt", cat4_p:"Táskák, kiegészítők és horgolt dísztárgyak — textil, fonal és sok-sok öltés.", badge_available:"Elérhető", badge_soon:"Hamarosan", markets_eyebrow:"Vásárnaptár", markets_h2:"Itt találkozhatsz velünk személyesen", markets_p:"Kézműves vásárokon élőben is megnézheted, kézbe veheted a darabokat.", markets_empty:"A következő vásár-időpontokat hamarosan itt és az Instagramon is közzétesszük.", footer_impresszum:"Impresszum", footer_privacy:"Adatkezelés", menu:"Menü"
     },
     en: {
       nav_kollekciok:"Collections", nav_keszites:"Process", nav_rolunk:"About", nav_kapcsolat:"Contact",
       hero_tag:"Hand-painted · Laser-engraved",
       hero_h1:'What the laser etches into wood,<br>the hand brings <span class="italic-accent">to life</span>.',
-      hero_lede:"Bryelle Collection designs and hand-makes one-of-a-kind plywood earrings in Sződliget, Hungary. Every piece starts as a laser-engraved outline, then gains colour and depth stroke by stroke — becoming not just jewellery, but a tiny wearable painting.",
+      hero_lede:"Bryelle Collection designs and hand-makes one-of-a-kind hand-painted wooden earrings in Sződliget, Hungary — alongside engraved gifts, 3D-printed décor and sewn and crocheted pieces. Every piece starts with precise technique and becomes unique through handwork.",
       btn_view_collections:"View the collections", btn_contact:"Get in touch",
       frame_tag_eyebrow:"Water Lily series", frame_tag_p:"Every petal, its own brushstroke",
-      coll_section_eyebrow:"The current range", coll_section_h2:"Three motifs, one technique",
+      coll_section_eyebrow:"Earring series", coll_section_h2:"Three motifs, one technique",
       coll_section_p:"All three series are made the same way: precise laser engraving, then layered hand-painting. What sets them apart is the motif and the mood.",
       coll1_num:"Series 01", coll1_h3:"Water Lily", coll1_p:"The quiet of the pond, held in tiny almond-shaped panels — pink petals, floating leaves, shifting backdrops.",
       coll2_num:"Series 02", coll2_h3:"Giraffe", coll2_p:"A gentle-eyed giraffe head against an art-deco-inspired geometric backdrop — turquoise meets pastel pink.",
@@ -675,16 +777,17 @@
       about_quote:"“We don't think in batches, we think in pieces — each one earns its own brushstrokes.”",
       contact_eyebrow:"Orders & collaboration", contact_h2:"Ask a question, place an order, or create a custom piece with us",
       contact_p:"Whether you're after a custom motif or a larger quantity for a market or resale — write to us, we'll get back to you.",
-      ccard_etsy_eyebrow:"Shop", ccard_etsy_note:"The full collection is available in our Etsy shop.", ccard_insta_eyebrow:"Follow us", ccard_insta_note:"New pieces, process videos, behind the scenes.",       cookie_text:"This website uses cookies for functionality and to improve your experience. By continuing to browse, you agree to their use.", cookie_accept:"Accept", cookie_reject:"Decline", footer_left:"© 2026 Bryelle Collection · Handmade earrings from Sződliget", footer_right:"Laser engraving · Hand-painting · One-of-a-kind pieces"
+      ccard_etsy_eyebrow:"Shop", ccard_etsy_note:"The full collection is available in our Etsy shop.", ccard_insta_eyebrow:"Follow us", ccard_insta_note:"New pieces, process videos, behind the scenes.",       cookie_text:"This site uses no tracking or advertising cookies. We only store your language choice and this notice in your browser.", cookie_accept:"OK", cookie_reject:"Decline", footer_left:"© 2026 Bryelle Collection · Handmade earrings and décor from Sződliget", footer_right:"Laser engraving · Hand-painting · 3D printing · One-of-a-kind pieces",
+      nav_termekek:"Products", nav_vasarok:"Markets", cat_eyebrow:"Product families", cat_h2:"One workshop, four crafts", cat_p:"Alongside the earrings, we make engraved gifts, 3D-printed décor and sewn and crocheted pieces with the same care.", cat1_h3:"Earrings", cat1_p:"Hand-painted, laser-engraved wooden earrings — the heart of Bryelle.", cat2_h3:"Engraved gifts", cat2_p:"Engraved wooden pieces: spoons, cutting boards, signs, phone stands — personalised with a name or date if you like.", cat3_h3:"3D-printed décor", cat3_p:"Vases, planters, figures and home décor in our own designs, finished by hand.", cat4_h3:"Sewn & crocheted", cat4_p:"Bags, accessories and crocheted décor — fabric, yarn and countless stitches.", badge_available:"Available", badge_soon:"Coming soon", markets_eyebrow:"Market calendar", markets_h2:"Meet us in person", markets_p:"See and hold the pieces live at craft fairs.", markets_empty:"Our next market dates will be announced here and on Instagram soon.", footer_impresszum:"Imprint", footer_privacy:"Privacy", menu:"Menu"
     },
     de: {
       nav_kollekciok:"Kollektionen", nav_keszites:"Herstellung", nav_rolunk:"Über uns", nav_kapcsolat:"Kontakt",
       hero_tag:"Handbemalt · Lasergraviert",
       hero_h1:'Was der Laser ins Holz gräbt,<br>erweckt die Hand <span class="italic-accent">zum Leben</span>.',
-      hero_lede:"Bryelle Collection entwirft und fertigt einzigartige Ohrringe aus Schichtholz in Sződliget, Ungarn. Jedes Stück beginnt mit einer lasergravierten Kontur und erhält danach Pinselstrich für Pinselstrich Farbe und Tiefe — so wird es nicht nur Schmuck, sondern ein kleines tragbares Gemälde.",
+      hero_lede:"Bryelle Collection entwirft und fertigt in Sződliget, Ungarn, einzigartige handbemalte Holzohrringe — dazu gravierte Geschenke, 3D-gedruckte Deko sowie genähte und gehäkelte Stücke. Jedes Stück beginnt mit präziser Technik und wird durch Handarbeit einzigartig.",
       btn_view_collections:"Kollektionen ansehen", btn_contact:"Kontakt aufnehmen",
       frame_tag_eyebrow:"Serie „Seerose“", frame_tag_p:"Jedes Blütenblatt ein eigener Pinselstrich",
-      coll_section_eyebrow:"Das aktuelle Angebot", coll_section_h2:"Drei Motive, eine Technik",
+      coll_section_eyebrow:"Ohrring-Serien", coll_section_h2:"Drei Motive, eine Technik",
       coll_section_p:"Alle drei Serien entstehen nach derselben Methode: präzise Lasergravur, danach mehrschichtige Handbemalung. Was sie unterscheidet, sind Motiv und Stimmung.",
       coll1_num:"Serie 01", coll1_h3:"Seerose", coll1_p:"Die Stille des Teichufers, eingefangen in winzigen mandelförmigen Plättchen — rosa Blütenblätter, schwimmende Blätter, wechselnde Hintergründe.",
       coll2_num:"Serie 02", coll2_h3:"Giraffe", coll2_p:"Ein Giraffenkopf mit sanftem Blick vor einem geometrischen, an Art déco erinnernden Hintergrund — Türkis trifft Pastellrosa.",
@@ -702,16 +805,17 @@
       about_quote:"„Wir denken nicht in Serien, sondern in einzelnen Stücken — jedes verdient seine eigenen Pinselstriche.“",
       contact_eyebrow:"Bestellung & Zusammenarbeit", contact_h2:"Fragen stellen, bestellen oder gemeinsam ein individuelles Stück gestalten",
       contact_p:"Ob individuelles Motiv oder größere Stückzahl für Markt oder Wiederverkauf — schreib uns, wir melden uns.",
-      ccard_etsy_eyebrow:"Einkaufen", ccard_etsy_note:"Die gesamte Kollektion ist in unserem Etsy-Shop erhältlich.", ccard_insta_eyebrow:"Folgt uns", ccard_insta_note:"Neue Stücke, Prozessvideos, Blick hinter die Kulissen.",       cookie_text:"Diese Website verwendet Cookies für die Funktionalität und zur Verbesserung deiner Erfahrung. Durch die weitere Nutzung stimmst du der Verwendung zu.", cookie_accept:"Akzeptieren", cookie_reject:"Ablehnen", footer_left:"© 2026 Bryelle Collection · Handgefertigte Ohrringe aus Sződliget", footer_right:"Lasergravur · Handbemalung · Einzelstücke"
+      ccard_etsy_eyebrow:"Einkaufen", ccard_etsy_note:"Die gesamte Kollektion ist in unserem Etsy-Shop erhältlich.", ccard_insta_eyebrow:"Folgt uns", ccard_insta_note:"Neue Stücke, Prozessvideos, Blick hinter die Kulissen.",       cookie_text:"Diese Seite verwendet keine Tracking- oder Werbe-Cookies. Wir speichern nur deine Sprachwahl und diesen Hinweis in deinem Browser.", cookie_accept:"OK", cookie_reject:"Ablehnen", footer_left:"© 2026 Bryelle Collection · Handgefertigte Ohrringe und Deko aus Sződliget", footer_right:"Lasergravur · Handbemalung · 3D-Druck · Einzelstücke",
+      nav_termekek:"Produkte", nav_vasarok:"Märkte", cat_eyebrow:"Produktfamilien", cat_h2:"Eine Werkstatt, vier Handwerke", cat_p:"Neben den Ohrringen entstehen mit derselben Sorgfalt gravierte Geschenke, 3D-gedruckte Deko sowie genähte und gehäkelte Stücke.", cat1_h3:"Ohrringe", cat1_p:"Handbemalte, lasergravierte Holzohrringe — das Herz von Bryelle.", cat2_h3:"Gravierte Geschenke", cat2_p:"Gravierte Holzstücke: Kochlöffel, Schneidebretter, Schilder, Handyhalter — auf Wunsch mit Name oder Datum.", cat3_h3:"3D-gedruckte Deko", cat3_p:"Vasen, Übertöpfe, Figuren und Wohndeko in eigenen Designs, von Hand nachbearbeitet.", cat4_h3:"Genäht & gehäkelt", cat4_p:"Taschen, Accessoires und gehäkelte Deko — Stoff, Garn und unzählige Stiche.", badge_available:"Erhältlich", badge_soon:"Demnächst", markets_eyebrow:"Marktkalender", markets_h2:"Triff uns persönlich", markets_p:"Auf Kunsthandwerksmärkten kannst du die Stücke live ansehen und in die Hand nehmen.", markets_empty:"Unsere nächsten Markttermine veröffentlichen wir bald hier und auf Instagram.", footer_impresszum:"Impressum", footer_privacy:"Datenschutz", menu:"Menü"
     },
     pl: {
       nav_kollekciok:"Kolekcje", nav_keszites:"Proces", nav_rolunk:"O nas", nav_kapcsolat:"Kontakt",
       hero_tag:"Malowane ręcznie · Grawerowane laserowo",
       hero_h1:'To, co laser wypala w drewnie,<br>ręka <span class="italic-accent">ożywia</span> kolorem.',
-      hero_lede:"Bryelle Collection projektuje i ręcznie wykonuje unikatowe kolczyki ze sklejki w Sződliget na Węgrzech. Każda para zaczyna się od konturu wypalonego laserem, a potem, pociągnięcie po pociągnięciu pędzla, zyskuje kolor i głębię — tak powstaje nie tylko biżuteria, ale mały, noszony obraz.",
+      hero_lede:"Bryelle Collection projektuje i ręcznie wykonuje w Sződligecie na Węgrzech niepowtarzalne, ręcznie malowane drewniane kolczyki — a obok nich grawerowane prezenty, ozdoby z druku 3D oraz szyte i szydełkowe rękodzieła. Każdy przedmiot zaczyna się od precyzyjnej techniki, a wyjątkowym czyni go praca rąk.",
       btn_view_collections:"Zobacz kolekcje", btn_contact:"Skontaktuj się",
       frame_tag_eyebrow:"Seria Lilia wodna", frame_tag_p:"Każdy płatek to osobne pociągnięcie pędzla",
-      coll_section_eyebrow:"Aktualna oferta", coll_section_h2:"Trzy motywy, jedna technika",
+      coll_section_eyebrow:"Serie kolczyków", coll_section_h2:"Trzy motywy, jedna technika",
       coll_section_p:"Wszystkie trzy serie powstają tą samą metodą: precyzyjne grawerowanie laserowe, a następnie warstwowe malowanie ręczne. To, co je odróżnia, to motyw i nastrój.",
       coll1_num:"Seria 01", coll1_h3:"Lilia wodna", coll1_p:"Cisza brzegu stawu zamknięta w małych, migdałowych płytkach — różowe płatki, pływające liście, zmienne tła.",
       coll2_num:"Seria 02", coll2_h3:"Żyrafa", coll2_p:"Głowa żyrafy o łagodnym spojrzeniu na tle geometrycznego wzoru inspirowanego art deco — turkus w kontraście z pastelowym różem.",
@@ -729,16 +833,17 @@
       about_quote:"„Nie myślimy seriami, tylko pojedynczymi egzemplarzami — każdy zasługuje na własne pociągnięcia pędzla.”",
       contact_eyebrow:"Zamówienia i współpraca", contact_h2:"Zapytaj, zamów lub stwórz z nami niepowtarzalny egzemplarz",
       contact_p:"Niezależnie od tego, czy chcesz niestandardowy motyw, czy większą ilość na targi lub odsprzedaż — napisz do nas, odpowiemy.",
-      ccard_etsy_eyebrow:"Zakupy", ccard_etsy_note:"Cała kolekcja dostępna jest w naszym sklepie na Etsy.", ccard_insta_eyebrow:"Obserwuj nas", ccard_insta_note:"Nowe kolczyki, filmy z procesu, kulisy pracy.",       cookie_text:"Ta strona używa plików cookie dla funkcjonalności i lepszego doświadczenia użytkownika. Kontynuując przeglądanie, wyrażasz na to zgodę.", cookie_accept:"Akceptuję", cookie_reject:"Odrzucam", footer_left:"© 2026 Bryelle Collection · Ręcznie robione kolczyki ze Sződligetu", footer_right:"Grawerowanie laserowe · Malowanie ręczne · Unikatowe egzemplarze"
+      ccard_etsy_eyebrow:"Zakupy", ccard_etsy_note:"Cała kolekcja dostępna jest w naszym sklepie na Etsy.", ccard_insta_eyebrow:"Obserwuj nas", ccard_insta_note:"Nowe kolczyki, filmy z procesu, kulisy pracy.",       cookie_text:"Ta strona nie używa plików cookie śledzących ani reklamowych. W przeglądarce zapisujemy tylko wybrany język i tę informację.", cookie_accept:"OK", cookie_reject:"Odrzucam", footer_left:"© 2026 Bryelle Collection · Ręcznie robione kolczyki i ozdoby z Sződligetu", footer_right:"Grawerowanie laserowe · Ręczne malowanie · Druk 3D · Unikatowe przedmioty",
+      nav_termekek:"Produkty", nav_vasarok:"Targi", cat_eyebrow:"Rodziny produktów", cat_h2:"Jedna pracownia, cztery rzemiosła", cat_p:"Oprócz kolczyków z tą samą starannością powstają grawerowane prezenty, ozdoby z druku 3D oraz szyte i szydełkowe rękodzieła.", cat1_h3:"Kolczyki", cat1_p:"Ręcznie malowane, grawerowane laserowo drewniane kolczyki — serce Bryelle.", cat2_h3:"Grawerowane prezenty", cat2_p:"Grawerowane przedmioty z drewna: łyżki, deski do krojenia, tabliczki, stojaki na telefon — także z imieniem lub datą.", cat3_h3:"Ozdoby z druku 3D", cat3_p:"Wazony, osłonki, figurki i dekoracje do domu według własnych projektów, wykończone ręcznie.", cat4_h3:"Szyte i szydełkowe", cat4_p:"Torby, dodatki i szydełkowe dekoracje — tkanina, włóczka i niezliczone ściegi.", badge_available:"Dostępne", badge_soon:"Wkrótce", markets_eyebrow:"Kalendarz targów", markets_h2:"Spotkaj nas osobiście", markets_p:"Na targach rękodzieła możesz zobaczyć i dotknąć naszych wyrobów na żywo.", markets_empty:"Najbliższe terminy targów wkrótce opublikujemy tutaj i na Instagramie.", footer_impresszum:"Nota prawna", footer_privacy:"Prywatność", menu:"Menu"
     },
     sk: {
       nav_kollekciok:"Kolekcie", nav_keszites:"Výroba", nav_rolunk:"O nás", nav_kapcsolat:"Kontakt",
       hero_tag:"Ručne maľované · Laserom gravírované",
       hero_h1:'To, čo laser vypáli do dreva,<br>ruka <span class="italic-accent">oživí</span> farbou.',
-      hero_lede:"Bryelle Collection navrhuje a ručne vyrába jedinečné náušnice z preglejky v maďarskom Sződligete. Každý kúsok začína laserom vypálenou konturou a potom, ťah po ťahu štetcom, získava farbu a hĺbku — vzniká tak nielen šperk, ale malý nositeľný obraz.",
+      hero_lede:"Bryelle Collection navrhuje a ručne vyrába v Sződligete v Maďarsku jedinečné ručne maľované drevené náušnice — a popri nich gravírované darčeky, 3D tlačené dekorácie a šité a háčkované kúsky. Každý kúsok začína presnou technikou a jedinečným ho robí ručná práca.",
       btn_view_collections:"Pozrieť kolekcie", btn_contact:"Kontaktovať nás",
       frame_tag_eyebrow:"Séria Leknica", frame_tag_p:"Každý lupienok je samostatný ťah štetcom",
-      coll_section_eyebrow:"Aktuálna ponuka", coll_section_h2:"Tri motívy, jedna technika",
+      coll_section_eyebrow:"Série náušníc", coll_section_h2:"Tri motívy, jedna technika",
       coll_section_p:"Všetky tri série vznikajú rovnakým postupom: presné laserové gravírovanie a následne vrstvené ručné maľovanie. Odlišuje ich motív a nálada.",
       coll1_num:"Séria 01", coll1_h3:"Leknica", coll1_p:"Ticho brehu jazierka uzavreté v malých mandľových doštičkách — ružové lupienky, plávajúce listy, meniace sa pozadia.",
       coll2_num:"Séria 02", coll2_h3:"Žirafa", coll2_p:"Hlava žirafy s jemným pohľadom na geometrickom pozadí inšpirovanom art deco — tyrkysová v kontraste s pastelovou ružovou.",
@@ -756,16 +861,17 @@
       about_quote:"„Nerozmýšľame v sériách, ale v jednotlivých kúskoch — každý si zaslúži svoje vlastné ťahy štetcom.“",
       contact_eyebrow:"Objednávky a spolupráca", contact_h2:"Opýtajte sa, objednajte si, alebo si s nami vytvorte originálny kúsok",
       contact_p:"Či už chcete originálny motív, alebo väčšie množstvo na trh či ďalší predaj — napíšte nám, ozveme sa.",
-      ccard_etsy_eyebrow:"Nákup", ccard_etsy_note:"Celá kolekcia je dostupná v našom obchode na Etsy.", ccard_insta_eyebrow:"Sledujte nás", ccard_insta_note:"Nové kúsky, videá z procesu, pohľad do zákulisia.",       cookie_text:"Táto webová stránka používa cookies pre funkčnosť a zlepšenie používateľského zážitku. Pokračovaním v prehliadaní s tým súhlasíte.", cookie_accept:"Prijímam", cookie_reject:"Odmietam", footer_left:"© 2026 Bryelle Collection · Ručne vyrábané náušnice zo Sződligetu", footer_right:"Laserové gravírovanie · Ručné maľovanie · Originálne kúsky"
+      ccard_etsy_eyebrow:"Nákup", ccard_etsy_note:"Celá kolekcia je dostupná v našom obchode na Etsy.", ccard_insta_eyebrow:"Sledujte nás", ccard_insta_note:"Nové kúsky, videá z procesu, pohľad do zákulisia.",       cookie_text:"Táto stránka nepoužíva sledovacie ani reklamné cookies. V prehliadači ukladáme len zvolený jazyk a toto upozornenie.", cookie_accept:"OK", cookie_reject:"Odmietam", footer_left:"© 2026 Bryelle Collection · Ručne vyrábané náušnice a dekorácie zo Sződligetu", footer_right:"Laserové gravírovanie · Ručné maľovanie · 3D tlač · Originálne kúsky",
+      nav_termekek:"Produkty", nav_vasarok:"Trhy", cat_eyebrow:"Produktové rady", cat_h2:"Jedna dielňa, štyri remeslá", cat_p:"Popri náušniciach s rovnakou starostlivosťou vyrábame gravírované darčeky, 3D tlačené dekorácie a šité a háčkované kúsky.", cat1_h3:"Náušnice", cat1_p:"Ručne maľované, laserom gravírované drevené náušnice — srdce Bryelle.", cat2_h3:"Gravírované darčeky", cat2_p:"Gravírované drevené predmety: varešky, dosky na krájanie, tabuľky, stojany na telefón — aj s menom či dátumom.", cat3_h3:"3D tlačené dekorácie", cat3_p:"Vázy, kvetináče, figúrky a bytové dekorácie podľa vlastných návrhov, ručne dokončené.", cat4_h3:"Šité a háčkované", cat4_p:"Tašky, doplnky a háčkované dekorácie — látka, priadza a nespočetné stehy.", badge_available:"Dostupné", badge_soon:"Čoskoro", markets_eyebrow:"Kalendár trhov", markets_h2:"Stretnite sa s nami osobne", markets_p:"Na remeselných trhoch si môžete naše kúsky pozrieť a vziať do ruky naživo.", markets_empty:"Najbližšie termíny trhov čoskoro zverejníme tu aj na Instagrame.", footer_impresszum:"Impressum", footer_privacy:"Ochrana údajov", menu:"Menu"
     },
     cs: {
       nav_kollekciok:"Kolekce", nav_keszites:"Výroba", nav_rolunk:"O nás", nav_kapcsolat:"Kontakt",
       hero_tag:"Ručně malované · Laserem gravírované",
       hero_h1:'To, co laser vypálí do dřeva,<br>ruka <span class="italic-accent">oživí</span> barvou.',
-      hero_lede:"Bryelle Collection navrhuje a ručně vyrábí jedinečné náušnice z překližky ve Sződligetu v Maďarsku. Každý kousek začíná laserem vypálenou konturou a poté, tah po tahu štětcem, získává barvu a hloubku — vzniká tak nejen šperk, ale malý nositelný obraz.",
+      hero_lede:"Bryelle Collection navrhuje a ručně vyrábí ve Sződligetu v Maďarsku jedinečné ručně malované dřevěné náušnice — a vedle nich gravírované dárky, 3D tištěné dekorace a šité a háčkované kousky. Každý kousek začíná přesnou technikou a jedinečným ho dělá ruční práce.",
       btn_view_collections:"Zobrazit kolekce", btn_contact:"Kontaktujte nás",
       frame_tag_eyebrow:"Série Leknín", frame_tag_p:"Každý okvětní lístek je samostatný tah štětcem",
-      coll_section_eyebrow:"Aktuální nabídka", coll_section_h2:"Tři motivy, jedna technika",
+      coll_section_eyebrow:"Série náušnic", coll_section_h2:"Tři motivy, jedna technika",
       coll_section_p:"Všechny tři série vznikají stejným postupem: přesné laserové gravírování a následně vrstvené ruční malování. Odlišuje je motiv a nálada.",
       coll1_num:"Série 01", coll1_h3:"Leknín", coll1_p:"Ticho břehu rybníka uzavřené v malých mandlových destičkách — růžové okvětní lístky, plovoucí listy, měnící se pozadí.",
       coll2_num:"Série 02", coll2_h3:"Žirafa", coll2_p:"Hlava žirafy s jemným pohledem na geometrickém pozadí inspirovaném art deco — tyrkysová v kontrastu s pastelovou růžovou.",
@@ -783,17 +889,18 @@
       about_quote:"„Nepřemýšlíme v sériích, ale v jednotlivých kouscích — každý si zaslouží své vlastní tahy štětcem.“",
       contact_eyebrow:"Objednávky a spolupráce", contact_h2:"Zeptejte se, objednejte si, nebo si s námi vytvořte originální kousek",
       contact_p:"Ať už chcete originální motiv, nebo větší množství na trh či další prodej — napište nám, ozveme se.",
-      ccard_etsy_eyebrow:"Nákup", ccard_etsy_note:"Celá kolekce je dostupná v našem obchodě na Etsy.", ccard_insta_eyebrow:"Sledujte nás", ccard_insta_note:"Nové kousky, videa z procesu, pohled do zákulisí.",       cookie_text:"Tato webová stránka používá cookies pro funkčnost a zlepšení uživatelského zážitku. Pokračováním v prohlížení s tím souhlasíte.", cookie_accept:"Přijímám", cookie_reject:"Odmítám", footer_left:"© 2026 Bryelle Collection · Ručně vyráběné náušnice ze Sződligetu", footer_right:"Laserové gravírování · Ruční malování · Originální kousky"
+      ccard_etsy_eyebrow:"Nákup", ccard_etsy_note:"Celá kolekce je dostupná v našem obchodě na Etsy.", ccard_insta_eyebrow:"Sledujte nás", ccard_insta_note:"Nové kousky, videa z procesu, pohled do zákulisí.",       cookie_text:"Tento web nepoužívá sledovací ani reklamní cookies. V prohlížeči ukládáme jen zvolený jazyk a toto upozornění.", cookie_accept:"OK", cookie_reject:"Odmítám", footer_left:"© 2026 Bryelle Collection · Ručně vyráběné náušnice a dekorace ze Sződligetu", footer_right:"Laserové gravírování · Ruční malování · 3D tisk · Originální kousky",
+      nav_termekek:"Produkty", nav_vasarok:"Trhy", cat_eyebrow:"Produktové řady", cat_h2:"Jedna dílna, čtyři řemesla", cat_p:"Vedle náušnic se stejnou péčí vyrábíme gravírované dárky, 3D tištěné dekorace a šité a háčkované kousky.", cat1_h3:"Náušnice", cat1_p:"Ručně malované, laserem gravírované dřevěné náušnice — srdce Bryelle.", cat2_h3:"Gravírované dárky", cat2_p:"Gravírované dřevěné předměty: vařečky, prkénka, cedulky, stojánky na telefon — i se jménem nebo datem.", cat3_h3:"3D tištěné dekorace", cat3_p:"Vázy, květináče, figurky a bytové dekorace podle vlastních návrhů, ručně dokončené.", cat4_h3:"Šité a háčkované", cat4_p:"Tašky, doplňky a háčkované dekorace — látka, příze a nespočet stehů.", badge_available:"Dostupné", badge_soon:"Brzy", markets_eyebrow:"Kalendář trhů", markets_h2:"Potkejte nás osobně", markets_p:"Na řemeslných trzích si můžete naše kousky prohlédnout a vzít do ruky naživo.", markets_empty:"Nejbližší termíny trhů brzy zveřejníme zde i na Instagramu.", footer_impresszum:"Impressum", footer_privacy:"Ochrana údajů", menu:"Menu"
     }
   };
 
   const metaTranslations = {
-    hu:{ title:"Bryelle Collection — kézzel festett, lézergravírozott fülbevalók", desc:"Bryelle Collection: rétegelt fából készült, lézergravírozott és kézzel festett fülbevalók Sződligetről." },
-    en:{ title:"Bryelle Collection — hand-painted, laser-engraved earrings", desc:"Bryelle Collection: hand-painted, laser-engraved plywood earrings, handmade in Sződliget, Hungary." },
-    de:{ title:"Bryelle Collection — handbemalte, lasergravierte Ohrringe", desc:"Bryelle Collection: handbemalte, lasergravierte Ohrringe aus Schichtholz, handgefertigt in Sződliget, Ungarn." },
-    pl:{ title:"Bryelle Collection — malowane ręcznie, grawerowane laserowo kolczyki", desc:"Bryelle Collection: ręcznie malowane, grawerowane laserowo kolczyki ze sklejki, wykonane w Sződligecie na Węgrzech." },
-    sk:{ title:"Bryelle Collection — ručne maľované, laserom gravírované náušnice", desc:"Bryelle Collection: ručne maľované, laserom gravírované náušnice z preglejky, vyrábané v Sződligete v Maďarsku." },
-    cs:{ title:"Bryelle Collection — ručně malované, laserem gravírované náušnice", desc:"Bryelle Collection: ručně malované, laserem gravírované náušnice z překližky, vyráběné ve Sződligetu v Maďarsku." }
+    hu:{ title:"Bryelle Collection — kézzel festett fülbevalók és kézműves dísztárgyak", desc:"Bryelle Collection: kézzel festett, lézergravírozott fa fülbevalók, gravírozott ajándékok, 3D nyomtatott dísztárgyak és varrott, horgolt darabok Sződligetről." },
+    en:{ title:"Bryelle Collection — hand-painted earrings and handmade décor", desc:"Bryelle Collection: hand-painted, laser-engraved wooden earrings, engraved gifts, 3D-printed décor and sewn and crocheted pieces from Sződliget, Hungary." },
+    de:{ title:"Bryelle Collection — handbemalte Ohrringe und handgemachte Deko", desc:"Bryelle Collection: handbemalte, lasergravierte Holzohrringe, gravierte Geschenke, 3D-gedruckte Deko sowie genähte und gehäkelte Stücke aus Sződliget, Ungarn." },
+    pl:{ title:"Bryelle Collection — ręcznie malowane kolczyki i rękodzieło", desc:"Bryelle Collection: ręcznie malowane, grawerowane laserowo drewniane kolczyki, grawerowane prezenty, ozdoby z druku 3D oraz szyte i szydełkowe rękodzieła z Sződligetu na Węgrzech." },
+    sk:{ title:"Bryelle Collection — ručne maľované náušnice a ručne vyrábané dekorácie", desc:"Bryelle Collection: ručne maľované, laserom gravírované drevené náušnice, gravírované darčeky, 3D tlačené dekorácie a šité a háčkované kúsky zo Sződligetu v Maďarsku." },
+    cs:{ title:"Bryelle Collection — ručně malované náušnice a ručně vyráběné dekorace", desc:"Bryelle Collection: ručně malované, laserem gravírované dřevěné náušnice, gravírované dárky, 3D tištěné dekorace a šité a háčkované kousky ze Sződligetu v Maďarsku." }
   };
 
   function setLang(lang){
@@ -811,6 +918,7 @@
       const m = document.querySelector('meta[name="description"]');
       if(m) m.setAttribute('content', metaTranslations[lang].desc);
     }
+    const nt = document.getElementById('navToggle'); if(nt && translations[lang].menu) nt.setAttribute('aria-label', translations[lang].menu);
     try{ localStorage.setItem('bryelle_lang', lang); }catch(e){}
   }
 
@@ -829,6 +937,48 @@
     }
   }catch(e){}
   setLang(startLang);
+
+
+  // ---------- Mobile nav ----------
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.querySelector('.navlinks');
+  navToggle.addEventListener('click', ()=>{
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=>{
+    navLinks.classList.remove('open'); navToggle.setAttribute('aria-expanded', false); navToggle.textContent = '☰';
+  }));
+
+  // ---------- Market calendar ----------
+  // Új vásár felvétele: { date:'ÉÉÉÉ-HH-NN', end:'ÉÉÉÉ-HH-NN' (opcionális), name:'Vásár neve', place:'Helyszín' }
+  const markets = [
+    // { date:'2027-03-14', name:'Tavaszi kézműves vásár', place:'Vác, Március 15. tér' },
+  ];
+  function renderMarkets(lang){
+    const list = document.getElementById('marketList');
+    const empty = document.getElementById('marketEmpty');
+    const today = new Date(); today.setHours(0,0,0,0);
+    const upcoming = markets
+      .filter(m => new Date((m.end || m.date) + 'T23:59:59') >= today)
+      .sort((a,b) => a.date.localeCompare(b.date));
+    list.hidden = upcoming.length === 0;
+    empty.hidden = upcoming.length > 0;
+    const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString(lang, { month:'short', day:'numeric' });
+    list.innerHTML = '';
+    upcoming.forEach(m=>{
+      const li = document.createElement('li');
+      const d = document.createElement('span'); d.className = 'market-date';
+      d.textContent = fmt(m.date) + (m.end ? ' – ' + fmt(m.end) : '');
+      const n = document.createElement('span'); n.className = 'market-name'; n.textContent = m.name;
+      const p = document.createElement('span'); p.className = 'market-place'; p.textContent = m.place || '';
+      li.append(d, n, p); list.appendChild(li);
+    });
+  }
+
+  renderMarkets(document.documentElement.lang);
+  document.querySelectorAll('.lang-switch button').forEach(btn=> btn.addEventListener('click', ()=> renderMarkets(btn.getAttribute('data-lang'))));
 
   const revealEls = document.querySelectorAll('.reveal, .etch-divider');
   if('IntersectionObserver' in window){
@@ -857,7 +1007,6 @@
     cookieBanner.classList.remove('visible');
   }
   document.getElementById('cookieAccept').addEventListener('click', ()=> setCookieConsent('accepted'));
-  document.getElementById('cookieReject').addEventListener('click', ()=> setCookieConsent('rejected'));
 
   // ---------- Gallery theme filter ----------
   // To add a new theme later: give the filter button a data-filter value,
