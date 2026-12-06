@@ -1,0 +1,23 @@
+{
+  "_megjegyzes": "MINTAADATOK – az árak és a termékek csak a teszthez kellenek, cserélendők a valódiakra. Kategóriák: earrings, engraved, print3d, textile. A név/leírás 'hu' kötelező, a többi nyelv opcionális (hiányzó nyelvnél a magyar látszik).",
+  "currency": "HUF",
+  "shipping": [
+    { "id": "foxpost", "price": 1290, "name": { "hu": "Foxpost csomagautomata", "en": "Foxpost parcel locker", "de": "Foxpost-Paketautomat" } },
+    { "id": "mpl", "price": 1990, "name": { "hu": "MPL házhozszállítás", "en": "MPL home delivery", "de": "MPL-Hauszustellung" } },
+    { "id": "pickup", "price": 0, "name": { "hu": "Személyes átvétel vásáron / Sződliget", "en": "Pick-up at a market / Sződliget", "de": "Abholung am Markt / Sződliget" } }
+  ],
+  "products": [
+    { "id": "lily-yellow", "category": "earrings", "price": 6900, "stock": 3, "image": "images/lily-05-yellow.jpg",
+      "name": { "hu": "Tavirózsa fülbevaló – sárga", "en": "Water Lily earrings – yellow", "de": "Seerose-Ohrringe – gelb" },
+      "desc": { "hu": "Kézzel festett tavirózsa napsárga alapon, hipoallergén kampóval.", "en": "Hand-painted water lily on a sunny yellow base, hypoallergenic hooks.", "de": "Handbemalte Seerose auf sonnengelbem Grund, hypoallergene Haken." } },
+    { "id": "lily-blue", "category": "earrings", "price": 6900, "stock": 2, "image": "images/lily-04-blue.jpg",
+      "name": { "hu": "Tavirózsa fülbevaló – égkék", "en": "Water Lily earrings – sky blue", "de": "Seerose-Ohrringe – himmelblau" },
+      "desc": { "hu": "Rózsaszín szirmok égszínkék háttéren, lakkozott felülettel.", "en": "Pink petals on a sky-blue background, sealed finish.", "de": "Rosa Blüten auf himmelblauem Grund, lackiert." } },
+    { "id": "giraffe", "category": "earrings", "price": 7400, "stock": 2, "image": "images/giraffe-01.jpg",
+      "name": { "hu": "Zsiráf fülbevaló", "en": "Giraffe earrings", "de": "Giraffen-Ohrringe" },
+      "desc": { "hu": "Art deco hátterű zsiráffej türkiz és pasztellrózsaszín színekben.", "en": "Giraffe head on an art-deco backdrop in turquoise and pastel pink.", "de": "Giraffenkopf vor Art-déco-Muster in Türkis und Pastellrosa." } },
+    { "id": "gator", "category": "earrings", "price": 7900, "stock": 1, "image": "images/gator-01-group.jpg",
+      "name": { "hu": "Aligátor fülbevaló", "en": "Alligator earrings", "de": "Alligator-Ohrringe" },
+      "desc": { "hu": "Arannyal futtatott pikkelyek, monstera levelek – a legbátrabb darab.", "en": "Gold-washed scales and monstera leaves – the boldest piece.", "de": "Goldene Schuppen und Monstera-Blätter – das mutigste Stück." } }
+  ]
+}

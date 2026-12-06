@@ -8,6 +8,7 @@
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.ico">
 <link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="shop.css">
 <style>
   :root{
     --bark:#1e2a1a;
@@ -113,7 +114,7 @@
   .logo img{ display:inline-block; flex-shrink:0; }
   .logo span{ font-style:italic; font-weight:400; color:var(--sage-deep); }
   nav ul{
-    list-style:none; display:flex; gap:34px; margin:0; padding:0;
+    list-style:none; display:flex; gap:24px; margin:0; padding:0;
   }
   nav a{
     text-decoration:none; font-size:0.92rem; font-weight:500;
@@ -385,7 +386,6 @@
     .step{ border-right:1px solid rgba(244,236,218,.18); border-bottom:1px solid rgba(244,236,218,.18); padding-bottom:24px;}
     .about .wrap, .contact .wrap{ grid-template-columns:1fr; }
     .about-media img{ height:320px; }
-    .navlinks{ display:none; }
     .nav-right{ gap:0; }
   }
 
@@ -423,10 +423,13 @@
   /* ---------- MOBILE NAV ---------- */
   .nav-toggle{ background:none; border:1px solid var(--line); border-radius:2px; width:40px; height:40px; cursor:pointer; color:var(--bark); font-size:1.1rem; margin-left:10px; }
   @media (max-width: 1080px){ .cat-grid{ grid-template-columns:repeat(2,1fr); } }
-  @media (max-width: 880px){
+  @media (max-width: 1180px){
+    .navlinks{ display:none; }
     .nav-toggle{ display:inline-flex; align-items:center; justify-content:center; }
     .navlinks.open{ display:flex; flex-direction:column; gap:0; position:absolute; top:76px; left:0; right:0; background:var(--parchment); border-bottom:1px solid var(--line); padding:8px 32px 16px; box-shadow:0 14px 24px rgba(36,28,20,.1); }
     .navlinks.open li a{ display:block; padding:12px 0; }
+  }
+  @media (max-width: 880px){
     .wrap{ padding:0 20px; }
     .logo{ font-size:1.15rem; }
     .lang-switch{ flex-wrap:wrap; justify-content:flex-end; max-width:100px; gap:0; font-size:0.66rem; }
@@ -448,6 +451,7 @@
     <div class="nav-right">
       <ul class="navlinks">
         <li><a href="#termekek" data-i18n="nav_termekek">Termékek</a></li>
+        <li><a href="#bolt" data-shop="nav">Webshop</a></li>
         <li><a href="#kollekciok" data-i18n="nav_kollekciok">Kollekciók</a></li>
         <li><a href="#keszites" data-i18n="nav_keszites">Készítés</a></li>
         <li><a href="#vasarok" data-i18n="nav_vasarok">Vásárok</a></li>
@@ -462,6 +466,7 @@
         <button type="button" data-lang="sk">SK</button>
         <button type="button" data-lang="cs">CS</button>
       </div>
+      <button type="button" class="cart-btn" id="cartBtn" aria-label="Kosár"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" id="cartCount"></span></button>
       <button type="button" class="nav-toggle" id="navToggle" aria-label="Menü" aria-expanded="false">☰</button>
     </div>
   </nav>
@@ -507,7 +512,7 @@
         <p data-i18n="cat_p">A fülbevalók mellett ugyanazzal a gondossággal készülnek gravírozott ajándékok, 3D nyomtatott dísztárgyak és varrott, horgolt darabok is.</p>
       </div>
       <div class="cat-grid">
-        <a class="cat-card reveal" href="#kollekciok">
+        <a class="cat-card reveal" href="#bolt">
           <div class="cat-media"><img src="images/lily-05-yellow.jpg" alt="Kézzel festett tavirózsa fülbevaló sárga alapon"><span class="cat-badge on" data-i18n="badge_available">Elérhető</span></div>
           <div class="cat-body">
             <h3 data-i18n="cat1_h3">Fülbevalók</h3>
@@ -536,6 +541,20 @@
           </div>
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- SHOP (webshop-dev, teszt mód) – termékek: products.json -->
+  <section class="shop" id="bolt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-shop="shop_eyebrow">Webshop</span>
+        <h2 data-shop="shop_h2">Válogass a műhely darabjai közül</h2>
+        <p data-shop="shop_p">Minden darab kézzel készül, ezért a készlet kicsi és változó.</p>
+      </div>
+      <div class="test-banner" id="shopTest" data-shop="test">Teszt mód</div>
+      <div class="shop-filters" id="shopFilters"></div>
+      <div class="shop-grid" id="shopGrid"></div>
     </div>
   </section>
 
@@ -700,6 +719,13 @@
   </section>
 
 </main>
+
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-label="Kosár">
+  <header><h2 id="drawerTitle">Kosár</h2><button type="button" class="drawer-close" id="drawerClose" aria-label="Bezárás">✕</button></header>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
 
 <div class="lightbox-overlay" id="lightbox">
   <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Bezárás">✕</button>
@@ -923,6 +949,7 @@
     }
     const nt = document.getElementById('navToggle'); if(nt && translations[lang].menu) nt.setAttribute('aria-label', translations[lang].menu);
     try{ localStorage.setItem('bryelle_lang', lang); }catch(e){}
+    document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
   }
 
   document.querySelectorAll('.lang-switch button').forEach(btn=>{
@@ -1075,6 +1102,7 @@
     if(e.key === 'ArrowRight') stepLightbox(1);
   });
 </script>
+<script src="shop.js"></script>
 
 </body>
 </html>
