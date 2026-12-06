@@ -280,3 +280,5 @@ nav a.logo{ font-family:var(--serif) !important; font-size:1.7rem; letter-spacin
   .lang-switch{ max-width:120px; }
   .lang-switch button{ padding:3px 4px; font-size:.7rem; }
 }
+
+[hidden]{ display:none !important; }

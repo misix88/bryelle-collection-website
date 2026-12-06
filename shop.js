@@ -2,6 +2,14 @@
 // Termékek és szállítási módok: products.json. Később ide jön a Stripe/Barion + Számlázz.hu (Számla Agent) bekötés (Cloudflare Pages Function).
 {
   const TEST_MODE = true;
+  // ÉLES KAPCSOLÓK: amíg nincs vállalkozás + valódi termékek, a webshop és a jogi oldalak linkjei rejtve vannak.
+  const SHOP_ENABLED = false;   // true = webshop szekció, kosár gomb és menüpont látszik
+  const LEGAL_READY  = false;   // true = Impresszum / Adatkezelés linkek látszanak (ha a cégadatok ki vannak töltve)
+  if(!LEGAL_READY) document.querySelectorAll('.legal-link').forEach(el => el.hidden = true);
+  if(!SHOP_ENABLED){
+    ['bolt','cartBtn','drawer','drawerBg'].forEach(id => { const el = document.getElementById(id); if(el) el.remove(); });
+    document.querySelectorAll('a[href="#bolt"]').forEach(a => { if(a.closest('.navlinks')) a.parentElement.remove(); else a.setAttribute('href', '#kollekciok'); });
+  }
   const UI = {
     hu:{shop_eyebrow:"Webshop",shop_h2:"Válogass a műhely darabjai közül",shop_p:"Minden darab kézzel készül, ezért a készlet kicsi és változó.",test:"Teszt mód: a vásárlás még nem él, fizetés és valódi rendelés nem történik.",all:"Mind",earrings:"Fülbevalók",engraved:"Gravírozott",print3d:"3D nyomtatott",textile:"Varrott és horgolt",add:"Kosárba",sold:"Elfogyt",left:"db raktáron",cart:"Kosár",empty:"A kosarad üres.",subtotal:"Részösszeg",shipping:"Szállítás",total:"Összesen",checkout:"Tovább a pénztárhoz",back:"← Vissza a kosárhoz",name:"Név",email:"E-mail",phone:"Telefon",addr:"Szállítási cím",ship:"Szállítási mód",note:"Megjegyzés (opcionális)",terms:"Elfogadom az ÁSZF-et és az adatkezelési tájékoztatót.",order:"Megrendelés (teszt)",done:"Teszt rendelés összeállítva – élesben itt jönne a fizetés és a számla.",vat:"Alanyi adómentes, az ár ÁFA-t nem tartalmaz.",nav:"Webshop"},
     en:{shop_eyebrow:"Shop",shop_h2:"Choose from the workshop's pieces",shop_p:"Every piece is handmade, so stock is small and changes often.",test:"Test mode: checkout is not live yet, no payment or real order is made.",all:"All",earrings:"Earrings",engraved:"Engraved",print3d:"3D-printed",textile:"Sewn & crocheted",add:"Add to cart",sold:"Sold out",left:"in stock",cart:"Cart",empty:"Your cart is empty.",subtotal:"Subtotal",shipping:"Shipping",total:"Total",checkout:"Go to checkout",back:"← Back to cart",name:"Name",email:"Email",phone:"Phone",addr:"Shipping address",ship:"Shipping method",note:"Note (optional)",terms:"I accept the terms and the privacy notice.",order:"Place order (test)",done:"Test order built – in live mode payment and invoicing would follow here.",vat:"VAT-exempt small business, prices include no VAT.",nav:"Shop"},
@@ -11,6 +19,7 @@
     cs:{shop_eyebrow:"Obchod",shop_h2:"Vyberte si z kousků naší dílny",shop_p:"Každý kousek je ručně vyrobený, proto je zásoba malá a mění se.",test:"Testovací režim: nákup ještě není aktivní, neproběhne platba ani skutečná objednávka.",all:"Vše",earrings:"Náušnice",engraved:"Gravírované",print3d:"3D tisk",textile:"Šité a háčkované",add:"Do košíku",sold:"Vyprodáno",left:"ks skladem",cart:"Košík",empty:"Váš košík je prázdný.",subtotal:"Mezisoučet",shipping:"Doprava",total:"Celkem",checkout:"K pokladně",back:"← Zpět do košíku",name:"Jméno",email:"E-mail",phone:"Telefon",addr:"Dodací adresa",ship:"Způsob dopravy",note:"Poznámka (volitelné)",terms:"Souhlasím s obchodními podmínkami a ochranou údajů.",order:"Objednat (test)",done:"Testovací objednávka vytvořena – naostro by zde následovala platba a faktura.",vat:"Neplátce DPH, ceny jsou bez DPH.",nav:"Obchod"}
   };
   UI.hu.sold = "Elfogyott";
+  if(SHOP_ENABLED){
   const CATS = ['all','earrings','engraved','print3d','textile'];
   let data = { products:[], shipping:[] }, lang = document.documentElement.lang || 'hu', filter = 'all', view = 'cart';
   let cart = {}; try{ cart = JSON.parse(localStorage.getItem('bryelle_cart')) || {}; }catch(e){}
@@ -115,4 +124,5 @@
 
   fetch('products.json').then(r => r.json()).then(d => { data = d; renderAll(); })
     .catch(() => { $('shopGrid').textContent = 'products.json nem tölthető be.'; });
+  }
 }
